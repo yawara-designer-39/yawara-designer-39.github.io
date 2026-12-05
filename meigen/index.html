@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>まさみっちゃん名言カード</title>
+<meta name="description" content="まさみっちゃんの名言カード集。タップすると大きく見られます。">
+<meta property="og:title" content="まさみっちゃん名言カード">
+<meta property="og:description" content="タップすると大きく見られます。今日の1枚も引けます。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yawara-designer-39.github.io/meigen/">
+<meta property="og:image" content="https://yawara-designer-39.github.io/meigen/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",Meiryo,sans-serif;color:#fff8e6;background:#4a0810 radial-gradient(circle at 50% 0,#a8182a 0,#4a0810 620px) no-repeat;line-height:1.7}
+header{text-align:center;padding:48px 16px 32px}
+.small{color:#ffd96a;letter-spacing:.3em;font-size:13px}
+h1{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:clamp(30px,8.4vw,62px);line-height:1.35;margin:8px 0 12px;background:linear-gradient(#fff6cf,#ffd24a 55%,#d99a1b);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 rgba(0,0,0,.45))}
+h1 span{display:inline-block}
+.btn{display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:18px;color:#5a0d12;background:linear-gradient(#fff0b0,#f5bd2f);padding:15px 38px;border-radius:99px;box-shadow:0 5px 0 #9a6a0c,0 10px 24px rgba(0,0,0,.35);margin-top:22px}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #9a6a0c}
+main{max-width:1080px;margin:0 auto;padding:0 12px 40px}
+ul{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:720px){ul{grid-template-columns:repeat(3,1fr);gap:20px}}
+@media(min-width:1000px){ul{grid-template-columns:repeat(4,1fr)}}
+.card{width:100%;height:100%;display:flex;flex-direction:column;cursor:pointer;font:inherit;color:inherit;text-align:left;background:#2c050a;border:2px solid #e5b33c;border-radius:12px;overflow:hidden;transition:transform .2s}
+.card:hover{transform:translateY(-4px)}
+.card img{width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;background:#1b0306;display:block}
+.card span{display:block;padding:9px 10px 12px;font-size:13px;font-weight:700;line-height:1.55}
+.card b{display:block;color:#ffd24a;font-size:12px}
+footer{text-align:center;font-size:12px;opacity:.75;padding:0 16px 40px}
+dialog{border:0;padding:0;background:transparent;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;color:#fff;margin:0}
+dialog[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+dialog::backdrop{background:rgba(20,2,5,.94)}
+dialog img{max-width:94vw;max-height:calc(100vh - 130px);max-height:calc(100dvh - 130px);border-radius:10px}
+.nav{display:flex;gap:12px}
+.nav button{font:inherit;font-weight:700;color:#fff;background:rgba(255,255,255,.14);border:1px solid #e5b33c;border-radius:99px;padding:10px 20px;cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+<p class="small">MASAMICCHAN</p>
+<h1><span>まさみっちゃん</span><span>名言カード</span></h1>
+<p>タップすると大きく見られます</p>
+<button class="btn" id="draw">今日の1枚を引く</button>
+</header>
+<main><ul>
+<li><button class="card" data-i="0" data-full="cards/01.jpg"><img src="thumbs/01.jpg" width="640" height="1137" loading="lazy" alt="No.1 元気があれば元気"><span><b>No.1</b>元気があれば元気</span></button></li>
+<li><button class="card" data-i="1" data-full="cards/02.jpg"><img src="thumbs/02.jpg" width="640" height="800" loading="lazy" alt="No.2 運がいい人は、『運がいい』と言っている"><span><b>No.2</b>運がいい人は、『運がいい』と言っている</span></button></li>
+<li><button class="card" data-i="2" data-full="cards/03.jpg"><img src="thumbs/03.jpg" width="640" height="1001" loading="lazy" alt="No.3 迷ったら楽しいほうへ"><span><b>No.3</b>迷ったら楽しいほうへ</span></button></li>
+<li><button class="card" data-i="3" data-full="cards/04.jpg"><img src="thumbs/04.jpg" width="640" height="1001" loading="lazy" alt="No.4 できるかどうかより、やりたいかどうか"><span><b>No.4</b>できるかどうかより、やりたいかどうか</span></button></li>
+<li><button class="card" data-i="4" data-full="cards/05.jpg"><img src="thumbs/05.jpg" width="640" height="800" loading="lazy" alt="No.5 夢は、口に出した瞬間から動き出す。"><span><b>No.5</b>夢は、口に出した瞬間から動き出す。</span></button></li>
+<li><button class="card" data-i="5" data-full="cards/06.jpg"><img src="thumbs/06.jpg" width="640" height="640" loading="lazy" alt="No.6 人が集まる人は、人を集めようとしていない。"><span><b>No.6</b>人が集まる人は、人を集めようとしていない。</span></button></li>
+<li><button class="card" data-i="6" data-full="cards/07.jpg"><img src="thumbs/07.jpg" width="640" height="640" loading="lazy" alt="No.7 応援されたいなら、まず応援する。"><span><b>No.7</b>応援されたいなら、まず応援する。</span></button></li>
+<li><button class="card" data-i="7" data-full="cards/08.jpg"><img src="thumbs/08.jpg" width="640" height="640" loading="lazy" alt="No.8 ご縁は、探すものじゃなく育てるもの。"><span><b>No.8</b>ご縁は、探すものじゃなく育てるもの。</span></button></li>
+<li><button class="card" data-i="8" data-full="cards/09.jpg"><img src="thumbs/09.jpg" width="640" height="640" loading="lazy" alt="No.9 失敗したらネタがひとつ増えたと思えばいい"><span><b>No.9</b>失敗したらネタがひとつ増えたと思えばいい</span></button></li>
+<li><button class="card" data-i="9" data-full="cards/10.jpg"><img src="thumbs/10.jpg" width="640" height="640" loading="lazy" alt="No.10 うなく行かない日は、うまく行く途中"><span><b>No.10</b>うなく行かない日は、うまく行く途中</span></button></li>
+<li><button class="card" data-i="10" data-full="cards/11.jpg"><img src="thumbs/11.jpg" width="640" height="640" loading="lazy" alt="No.11 素直さは、最強の天才"><span><b>No.11</b>素直さは、最強の天才</span></button></li>
+<li><button class="card" data-i="11" data-full="cards/12.jpg"><img src="thumbs/12.jpg" width="640" height="960" loading="lazy" alt="No.12 行動した人にしか、次の景色は見えない"><span><b>No.12</b>行動した人にしか、次の景色は見えない</span></button></li>
+<li><button class="card" data-i="12" data-full="cards/13.jpg"><img src="thumbs/13.jpg" width="640" height="640" loading="lazy" alt="No.13 完璧を待っていたら人生が終わっちゃう"><span><b>No.13</b>完璧を待っていたら人生が終わっちゃう</span></button></li>
+<li><button class="card" data-i="13" data-full="cards/14.jpg"><img src="thumbs/14.jpg" width="640" height="640" loading="lazy" alt="No.14 まずやる　考えるのは その後で"><span><b>No.14</b>まずやる　考えるのは その後で</span></button></li>
+<li><button class="card" data-i="14" data-full="cards/15.jpg"><img src="thumbs/15.jpg" width="640" height="800" loading="lazy" alt="No.15 自分が楽しめば周りも楽しくなる"><span><b>No.15</b>自分が楽しめば周りも楽しくなる</span></button></li>
+<li><button class="card" data-i="15" data-full="cards/16.jpg"><img src="thumbs/16.jpg" width="640" height="640" loading="lazy" alt="No.16 喜び上手は人生上手"><span><b>No.16</b>喜び上手は人生上手</span></button></li>
+<li><button class="card" data-i="16" data-full="cards/17.jpg"><img src="thumbs/17.jpg" width="640" height="640" loading="lazy" alt="No.17 「ありがとう」が多い人ほど人生は豊かになる"><span><b>No.17</b>「ありがとう」が多い人ほど人生は豊かになる</span></button></li>
+<li><button class="card" data-i="17" data-full="cards/19.jpg"><img src="thumbs/19.jpg" width="640" height="640" loading="lazy" alt="No.19 笑った数だけ運はよくなる"><span><b>No.19</b>笑った数だけ運はよくなる</span></button></li>
+<li><button class="card" data-i="18" data-full="cards/20.jpg"><img src="thumbs/20.jpg" width="640" height="640" loading="lazy" alt="No.20 運は動いてる人が大好き"><span><b>No.20</b>運は動いてる人が大好き</span></button></li>
+</ul></main>
+<footer>デザイン：YAWARA智泉</footer>
+<dialog id="view" aria-label="名言カード">
+<img id="big" alt="">
+<div class="nav"><button id="prev">← 前へ</button><button id="close">とじる</button><button id="next">次へ →</button></div>
+</dialog>
+<script>
+const cards=[...document.querySelectorAll('.card')],view=document.getElementById('view'),big=document.getElementById('big');
+let cur=0;
+function show(i){cur=(i+cards.length)%cards.length;big.src=cards[cur].dataset.full;big.alt=cards[cur].querySelector('img').alt;if(!view.open)view.showModal()}
+cards.forEach(c=>c.onclick=()=>show(+c.dataset.i));
+document.getElementById('draw').onclick=()=>show(Math.floor(Math.random()*cards.length));
+document.getElementById('prev').onclick=()=>show(cur-1);
+document.getElementById('next').onclick=()=>show(cur+1);
+document.getElementById('close').onclick=()=>view.close();
+view.onclick=e=>{if(e.target===view)view.close()};
+document.addEventListener('keydown',e=>{if(!view.open)return;if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+let x=null;
+view.addEventListener('touchstart',e=>x=e.touches[0].clientX,{passive:true});
+view.addEventListener('touchend',e=>{if(x===null)return;const d=e.changedTouches[0].clientX-x;x=null;if(Math.abs(d)>50)show(cur+(d<0?1:-1))});
+</script>
+</body>
+</html>
