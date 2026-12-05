@@ -26,20 +26,43 @@ CARDS = [
     (20, "運は動いてる人が大好き"),
 ]
 
+CARDS2 = [
+    (21, "チャンスは準備ができてから来るとは限らない"),
+    (22, "自信がついてからやるんじゃない！やるから自信がつく！"),
+    (23, "変わりたいなら昨日と違うことをひとつやる"),
+    (24, "人生は、何歳からでも面白くできる"),
+    (25, "自分を信じた分だけ、未来は大きくなる。"),
+    (26, "本気の人には、本気の人が集まる。"),
+    (27, "誰といるかで人生の景色は変わる"),
+    (28, "目の前の一人を大切にできる人がたくさんの人を幸せにする"),
+    (29, "売ろうとするより好きになってもらおう"),
+    (30, "選ばれる人は売り込む人ではなく信頼される人"),
+    (31, "想いは伝えなければ存在しないのと同じ"),
+    (32, "あなたの経験は誰かの希望になる"),
+    (33, "遠回りした経験ほど人の役に立つ"),
+    (34, "弱さを隠すよりありのままのほうが人は集まる"),
+    (35, "かっこつけるより、楽しんでいる人がかっこいい"),
+    (36, "常識より自分のワクワクを信じる"),
+    (37, "「無理かも」はやってみる合図"),
+    (38, "大きな夢ほど笑いながら言えばいい"),
+    (39, "夢を笑う人より夢を応援してくれる人といよう"),
+    (40, "応援は返してもらうものじゃない　巡っていくもの"),
+]
+
 TEMPLATE = """<!doctype html>
 <html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>まさみっちゃん名言カード</title>
+<title>まさみっちゃん名言カード __RANGE__</title>
 <meta name="description" content="まさみっちゃんの名言カード集。タップすると大きく見られます。">
-<meta property="og:title" content="まさみっちゃん名言カード">
+<meta property="og:title" content="まさみっちゃん名言カード __RANGE__">
 <meta property="og:description" content="タップすると大きく見られます。今日の1枚も引けます。">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://yawara-designer-39.github.io/meigen/">
-<meta property="og:image" content="https://yawara-designer-39.github.io/meigen/ogp.jpg">
+<meta property="og:url" content="__URL__">
+<meta property="og:image" content="__URL__ogp.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../favicon.svg">
+<link rel="icon" href="__UP__../favicon.svg">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",Meiryo,sans-serif;color:#fff8e6;background:#4a0810 radial-gradient(circle at 50% 0,#a8182a 0,#4a0810 620px) no-repeat;line-height:1.7}
@@ -58,6 +81,8 @@ ul{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .card img{width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;background:#1b0306;display:block}
 .card span{display:block;padding:9px 10px 12px;font-size:13px;font-weight:700;line-height:1.55}
 .card b{display:block;color:#ffd24a;font-size:12px}
+.other{text-align:center;margin-top:34px}
+.other a{display:inline-block;color:#ffd96a;font-weight:700;text-decoration:none;border:2px solid #e5b33c;border-radius:99px;padding:12px 28px}
 footer{text-align:center;font-size:12px;opacity:.75;padding:0 16px 40px}
 dialog{border:0;padding:0;background:transparent;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;color:#fff;margin:0}
 dialog[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
@@ -71,12 +96,12 @@ dialog img{max-width:94vw;max-height:calc(100vh - 130px);max-height:calc(100dvh 
 <header>
 <p class="small">MASAMICCHAN</p>
 <h1><span>まさみっちゃん</span><span>名言カード</span></h1>
-<p>タップすると大きく見られます</p>
+<p>__RANGE__<br>タップすると大きく見られます</p>
 <button class="btn" id="draw">今日の1枚を引く</button>
 </header>
 <main><ul>
 __ITEMS__
-</ul></main>
+</ul><p class="other"><a href="__OTHER_HREF__">__OTHER_LABEL__</a></p></main>
 <footer>デザイン：YAWARA智泉</footer>
 <dialog id="view" aria-label="名言カード">
 <img id="big" alt="">
@@ -101,13 +126,26 @@ view.addEventListener('touchend',e=>{if(x===null)return;const d=e.changedTouches
 </html>
 """
 
-items = []
-for i, (n, t) in enumerate(CARDS):
-    w, h = Image.open(here / f"thumbs/{n:02d}.jpg").size
-    items.append(
-        f'<li><button class="card" data-i="{i}" data-full="cards/{n:02d}.jpg">'
-        f'<img src="thumbs/{n:02d}.jpg" width="{w}" height="{h}" loading="lazy" alt="No.{n} {escape(t)}">'
-        f'<span><b>No.{n}</b>{escape(t)}</span></button></li>'
-    )
-(here / "index.html").write_text(TEMPLATE.replace("__ITEMS__", "\n".join(items)), encoding="utf-8")
-print(len(items), "枚")
+
+def build(cards, folder, up, rng, other_href, other_label):
+    items = []
+    for i, (n, t) in enumerate(cards):
+        w, h = Image.open(here / f"thumbs/{n:02d}.jpg").size
+        items.append(
+            f'<li><button class="card" data-i="{i}" data-full="{up}cards/{n:02d}.jpg">'
+            f'<img src="{up}thumbs/{n:02d}.jpg" width="{w}" height="{h}" loading="lazy" alt="No.{n} {escape(t)}">'
+            f'<span><b>No.{n}</b>{escape(t)}</span></button></li>'
+        )
+    url = "https://yawara-designer-39.github.io/meigen/" + folder
+    html = TEMPLATE
+    for key, value in {"__URL__": url, "__UP__": up, "__RANGE__": rng,
+                       "__OTHER_HREF__": other_href, "__OTHER_LABEL__": other_label,
+                       "__ITEMS__": "\n".join(items)}.items():
+        html = html.replace(key, value)
+    (here / folder).mkdir(exist_ok=True)
+    (here / folder / "index.html").write_text(html, encoding="utf-8")
+    print(rng, len(items), "枚")
+
+
+build(CARDS, "", "", "No.1〜20", "21-40/", "No.21〜40を見る →")
+build(CARDS2, "21-40/", "../", "No.21〜40", "../", "← No.1〜20を見る")
