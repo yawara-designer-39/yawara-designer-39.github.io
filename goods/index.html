@@ -60,7 +60,7 @@ footer{background:var(--rose);color:#fff;text-align:center;padding:24px;font-siz
   <p class="eyebrow">プチキャラのオリジナルグッズ</p>
   <h1><span class="nw">あなたが、</span><span class="nw">グッズになる。</span></h1>
   <p class="lead">あなたそっくりのプチキャラで<br>トートバッグやアクリルキーホルダーが<br>作れます。</p>
-  <p style="margin-bottom:30px"><a class="btn" href="https://lin.ee/Rnot9Z6y" target="_blank" rel="noopener">LINEで相談してみる</a></p>
+  <p style="margin-bottom:30px"><a class="btn consult" href="https://lin.ee/Rnot9Z6y" target="_blank" rel="noopener">LINEで相談してみる</a></p>
   <figure>
     <img src="images/bag.jpg" alt="プチキャラをプリントした水色とピンクのトートバッグを持つ2人">
     <figcaption>※着用イメージ</figcaption>
@@ -106,7 +106,7 @@ footer{background:var(--rose);color:#fff;text-align:center;padding:24px;font-siz
     <h3>お店・活動をしている方へ</h3>
     <p>あなた自身がキャラクターになるから、顔と名前を覚えてもらいやすくなります。ライブやイベントの物販、ファンの方へのグッズに。</p>
   </div>
-  <p style="margin-top:28px"><a class="btn" href="https://lin.ee/Rnot9Z6y" target="_blank" rel="noopener">LINEで相談してみる</a></p>
+  <p style="margin-top:28px"><a class="btn consult" href="https://lin.ee/Rnot9Z6y" target="_blank" rel="noopener">LINEで相談してみる</a></p>
 </section>
 
 <section class="pink">
@@ -164,6 +164,15 @@ footer{background:var(--rose);color:#fff;text-align:center;padding:24px;font-siz
 <footer>YAWARA智泉｜想いをカタチに</footer>
 </main>
 
-<div class="fixed"><a class="btn" href="https://lin.ee/Rnot9Z6y" target="_blank" rel="noopener">LINEで相談してみる</a></div>
+<div class="fixed"><a class="btn consult" href="https://lin.ee/Rnot9Z6y" target="_blank" rel="noopener">LINEで相談してみる</a></div>
+<script>
+// スマホでは「オーダー相談」が入力された状態でLINEを開く（パソコンは友だち追加のまま）
+if(/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)){
+  document.querySelectorAll('a.consult').forEach(function(a){
+    a.href='https://line.me/R/oaMessage/%40778genpk/?%E3%82%AA%E3%83%BC%E3%83%80%E3%83%BC%E7%9B%B8%E8%AB%87';
+    a.removeAttribute('target');
+  });
+}
+</script>
 </body>
 </html>
